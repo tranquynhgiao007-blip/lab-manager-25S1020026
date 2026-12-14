@@ -20,8 +20,17 @@ def xem_dang_muon():
     return [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
-
-
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return None
+            if so_ngay_giu > tb["so_ngay"]:
+                tien_phat = (so_ngay_giu - tb["so_ngay"]) * MUC_PHAT
+            else:
+                tien_phat = 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
+    return None
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
